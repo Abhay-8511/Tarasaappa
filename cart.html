@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart - Taर्ष Apparel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cart-container { max-width: 800px; margin: 2rem auto; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 1rem; margin-bottom: .8rem; border-radius: 5px; }
+    .cart-item img { border-radius: 4px; }
+    #checkoutBtn { margin-top: 1rem; padding: 0.7rem 1.5rem; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    #checkoutBtn:hover { background: #555; }
+  </style>
+</head>
+<body>
+  <header class="navbar"><a href="index.html" class="logo">Taर्ष Apparel</a></header>
+
+  <main class="page-main">
+    <h2 style="text-align:center;margin:2rem 0;">🛒 Your Shopping Cart</h2>
+    <div class="cart-container"></div>
+    <div style="text-align:center;">
+      <button id="checkoutBtn">Checkout</button>
+    </div>
+  </main>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user")) || null;
+    if (!localStorage.getItem("sessionId")) {
+      localStorage.setItem("sessionId", "guest_" + Date.now() + "_" + Math.random().toString(36).substr(2,9));
+    }
+    const sessionId = localStorage.getItem("sessionId");
+
+    function loadCart() {
+      fetch(`http://localhost:5000/api/cart?${user ? "userId=" + user._id : "sessionId=" + sessionId}`)
+        .then(res => res.json())
+        .then(cart => {
+          const container = document.querySelector(".cart-container");
+          container.innerHTML = "";
+          if(cart.items.length === 0) {
+            container.innerHTML = "<p style='text-align:center;'>Your cart is empty 🛍</p>";
+            return;
+          }
+          cart.items.forEach(item => {
+            container.innerHTML += `
+              <div class="cart-item">
+                <img src="${item.productId.image}" width="60">
+                <span>${item.productId.name}</span>
+                <span>Qty: ${item.quantity}</span>
+                <button onclick="removeItem('${item.productId._id}')">❌</button>
+              </div>`;
+          });
+        });
+    }
+
+    function removeItem(productId) {
+      fetch("http://localhost:5000/api/cart/remove", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: user?._id, sessionId, productId })
+      }).then(() => loadCart());
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      fetch("http://localhost:5000/api/orders/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: user?._id, sessionId })
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        loadCart();
+      });
+    });
+
+    loadCart();
+  </script>
+</body>
+</html>

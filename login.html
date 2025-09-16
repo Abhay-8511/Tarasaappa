@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Taर्ष Apparel</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-container { max-width:400px;margin:4rem auto;padding:2rem;border:1px solid #ddd;border-radius:8px;background:#f9f9f9; }
+    input { width:100%;padding:0.8rem;margin-bottom:1rem;border:1px solid #ccc;border-radius:5px; }
+    button { width:100%;padding:0.8rem;background:#333;color:white;border:none;border-radius:5px;cursor:pointer; }
+    button:hover { background:#555; }
+  </style>
+</head>
+<body>
+  <main class="page-main">
+    <div class="auth-container">
+      <h2>🔑 Login</h2>
+      <input id="email" type="email" placeholder="Email">
+      <input id="password" type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p style="margin-top:1rem;">Don’t have an account? <a href="register.html">Register</a></p>
+    </div>
+  </main>
+
+  <script>
+    async function login() {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      const res = await fetch("http://localhost:5000/api/users/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+
+      if(data.error) return alert(data.error);
+
+      localStorage.setItem("user", JSON.stringify(data.user));
+      localStorage.removeItem("sessionId"); // switch from guest → user
+      alert("✅ Login successful");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

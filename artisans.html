@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Artisans - Taर्ष Apparel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="img/Tarsh Logo.png" alt="" class="logo-img">
+            <span>Taर्ष Apparel</span>
+        </a>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop All</a></li>
+                <li><a href="artisans.html">Our Artisans</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <a href="cart.html" aria-label="Shopping Cart"><i class="fa-solid fa-cart-shopping"></i></a>
+            <a href="profile.html" aria-label="User Profile"><i class="fa-solid fa-user"></i></a>
+        </div>
+    </header>
+
+    <main class="page-main">
+        <section class="artisans-section">
+            <h2>Meet Our Artisans</h2>
+            <div class="artisan-row">
+                <div class="artisan-card">
+                    <div class="artisan-image">
+                        <img src="images/artisan1.jpg" alt="Artisan 1">
+                    </div>
+                    <div class="artisan-text">
+                        <h3>Artisan Name 1</h3>
+                        <p>A brief description of the artisan, their craft, and their story. This text highlights their skill and dedication to the heritage of their art form.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="artisan-row reverse">
+                <div class="artisan-card">
+                    <div class="artisan-image">
+                        <img src="images/artisan2.jpg" alt="Artisan 2">
+                    </div>
+                    <div class="artisan-text">
+                        <h3>Artisan Name 2</h3>
+                        <p>Another compelling story about a different artisan. It connects the customer to the hands that create the beautiful apparel they purchase.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3 class="footer-logo">taष</h3>
+                <p>A short, impactful brand tagline goes here. Describing the essence of Taर्ष Apparel.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="artisans.html">Our Artisans</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="shop.html">Shop All</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="social-icons">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2025 Taर्ष. All rights reserved.</p>
+        </div>
+
+        <script>
+fetch("http://localhost:5000/api/artisans")
+  .then(res => res.json())
+  .then(artisans => {
+    const section = document.querySelector(".artisans-section");
+    artisans.forEach(a => {
+      section.innerHTML += `
+        <div class="artisan-card">
+          <div class="artisan-image"><img src="${a.image}" alt="${a.name}"></div>
+          <div class="artisan-text">
+            <h3>${a.name}</h3>
+            <p>${a.bio}</p>
+          </div>
+        </div>`;
+    });
+  });
+</script>
+
+
+    </footer>
+
+</body>
+</html>
